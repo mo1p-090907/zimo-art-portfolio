@@ -7,8 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
-<style>
-:root{
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+  :root{
   --bg:#f6f1e7;
   --ink:#0a0a0a;
   --paper:#ffffff;
@@ -131,24 +133,105 @@ footer p{opacity:.7;font-size:14px}
   #cat-cursor {
     position: fixed;
     pointer-events: none;
-    z-index: 9999;
+    z-index: 10005; /* Higher than loading screen */
     font-size: 24px;
     font-family: 'Space Grotesk', sans-serif;
     color: var(--ink);
     text-shadow: 2px 2px 0 var(--yellow), -2px -2px 0 var(--cyan);
     transition: transform 0.1s ease;
     white-space: nowrap;
-    display: none;
-    /* 调整 transform-origin 到左耳朵的位置 (大约在颜文字的左侧) */
+    display: block; /* Show by default */
     transform-origin: 5px 5px;
   }
   
-  body, a, img, .gallery img, .close {
+  body, a, img, .gallery img, .close, video {
     cursor: none !important;
+  }
+
+  /* Loading Screen */
+  #loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: var(--bg);
+    display: flex; /* Changed back to flex */
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none; /* Allow interaction with canvas below if needed, but here it's fine */
+  }
+  #loading-canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Video Link Style */
+  .video-link-wrap {
+    padding: 0 32px 32px;
+  }
+  .video-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: var(--magenta);
+    color: #fff;
+    border: var(--border);
+    box-shadow: var(--shadow-sm);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer !important;
+  }
+  .video-link:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: var(--shadow);
+    background: var(--ink);
+  }
+  .video-link svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  /* Showreel Section */
+  .showreel-section {
+    position: relative;
+    padding: 120px 0;
+    background: var(--bg);
+    overflow: hidden;
+    border-top: var(--border);
+    border-bottom: var(--border);
+  }
+  .showreel-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.15;
+  }
+  .showreel-bg-text svg {
+    width: 100%;
+    height: 600px; /* Increased height for larger text */
+  }
+  .showreel-video-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
   }
   </style>
 </head>
 <body>
+<div id="loading-screen">
+  <canvas id="loading-canvas"></canvas>
+</div>
 
 <div class="blobfield">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
@@ -224,6 +307,12 @@ footer p{opacity:.7;font-size:14px}
       <div class="item"><img src="assets/pages/page-04.png" alt="Interactive Testing"><p class="caption">Interactive Testing</p></div>
       <div class="item"><img src="assets/pages/page-05.png" alt="Final Work"><p class="caption">Final Work</p></div>
     </div>
+    <div class="video-link-wrap">
+      <a href="https://vimeo.com/1239000785?share=copy&fl=sv&fe=ci" target="_blank" class="video-link">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Watch Project Video
+      </a>
+    </div>
   </article>
 
   <article class="project">
@@ -244,6 +333,12 @@ footer p{opacity:.7;font-size:14px}
       <div class="item"><img src="assets/pages/page-08.png" alt="Story Outline"><p class="caption">Story Outline</p></div>
       <div class="item"><img src="assets/pages/page-09.png" alt="Fabrication"><p class="caption">Fabrication</p></div>
       <div class="item"><img src="assets/pages/page-10.png" alt="Final Result"><p class="caption">Final Result</p></div>
+    </div>
+    <div class="video-link-wrap">
+      <a href="https://vimeo.com/1239008834?share=copy&fl=sv&fe=ci" target="_blank" class="video-link">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Watch Project Video
+      </a>
     </div>
   </article>
 
@@ -266,6 +361,12 @@ footer p{opacity:.7;font-size:14px}
       <div class="item"><img src="assets/pages/page-14.png" alt="Test"><p class="caption">Test & Iteration</p></div>
       <div class="item"><img src="assets/pages/page-15.png" alt="Final Result"><p class="caption">Final Result</p></div>
     </div>
+    <div class="video-link-wrap">
+      <a href="https://vimeo.com/1239000789?share=copy&fl=sv&fe=ci" target="_blank" class="video-link">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Watch Project Video
+      </a>
+    </div>
   </article>
 
   <article class="project">
@@ -284,6 +385,12 @@ footer p{opacity:.7;font-size:14px}
       <div class="item"><img src="assets/pages/page-16.png" alt="Go Home"><p class="caption">Go Home</p></div>
       <div class="item"><img src="assets/pages/page-17.png" alt="Deliver"><p class="caption">Deliver</p></div>
     </div>
+    <div class="video-link-wrap">
+      <a href="https://vimeo.com/1239000793?share=copy&fl=sv&fe=ci" target="_blank" class="video-link">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Watch Project Video
+      </a>
+    </div>
   </article>
 
   <article class="project">
@@ -301,6 +408,12 @@ footer p{opacity:.7;font-size:14px}
     <div class="gallery">
       <div class="item"><img src="assets/pages/page-18.png" alt="mosu"><p class="caption">mosu</p></div>
       <div class="item"><img src="assets/pages/page-19.png" alt="final result"><p class="caption">final result</p></div>
+    </div>
+    <div class="video-link-wrap">
+      <a href="https://vimeo.com/1239000772?share=copy&fl=sv&fe=ci" target="_blank" class="video-link">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Watch Project Video
+      </a>
     </div>
   </article>
 
@@ -324,6 +437,31 @@ footer p{opacity:.7;font-size:14px}
     <p class="tag">All 20 portfolio pages, final and process spreads.</p>
   </div>
   <div class="gallery" id="fullgallery"></div>
+</section>
+
+<section id="showreel" class="showreel-section">
+  <div class="showreel-bg-text">
+    <svg viewBox="0 0 1000 600">
+      <path id="curvePath" d="M0,300 C200,100 400,500 600,300 C800,100 1000,500 1200,300" fill="transparent" stroke="#0a0a0a" stroke-width="1"/>
+      <text font-family="'Space Grotesk'" font-weight="700" font-size="200" fill="#0a0a0a">
+        <textPath id="showreelTextPath" href="#curvePath" startOffset="100%">
+          SHOWREEL SHOWREEL SHOWREEL SHOWREEL
+        </textPath>
+      </text>
+    </svg>
+  </div>
+  <div class="showreel-video-wrap">
+    <div class="section-head" style="margin-bottom: 30px; position: relative; z-index: 3;">
+      <h2 style="color: var(--ink); text-shadow: 4px 4px 0 var(--yellow);">Showreel</h2>
+      <span class="num">01</span>
+    </div>
+    <div class="video-link-wrap" style="padding: 0; position: relative; z-index: 3;">
+      <a href="https://vimeo.com/1241941367?share=copy&fl=sv&fe=ci" target="_blank" class="video-link" style="padding: 24px 48px; font-size: 24px; background: var(--yellow); color: var(--ink);">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        WATCH FULL SHOWREEL
+      </a>
+    </div>
+  </div>
 </section>
 
 <section id="contact">
@@ -355,48 +493,182 @@ footer p{opacity:.7;font-size:14px}
 <div id="cat-cursor">ฅ^•ﻌ•^ฅ</div>
 
 <script>
+// --- GSAP & ScrollTrigger ---
+try {
+  if (typeof gsap !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to("#showreelTextPath", {
+      startOffset: "-100%",
+      scrollTrigger: {
+        trigger: "#showreel",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1
+      }
+    });
+  }
+} catch (e) { console.error("GSAP error:", e); }
+
+// --- Particle Text Loading ---
+const canvas = document.getElementById('loading-canvas');
+const loadingScreen = document.getElementById('loading-screen');
+
+const hideLoading = () => {
+  if (loadingScreen) {
+    if (typeof gsap !== 'undefined') {
+      gsap.to(loadingScreen, {
+        opacity: 0,
+        duration: 0.8,
+        onComplete: () => { loadingScreen.style.display = 'none'; }
+      });
+    } else {
+      loadingScreen.style.display = 'none';
+    }
+  }
+};
+
+if (canvas) {
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  let particles = [];
+  let mouse = { x: -100, y: -100, radius: 100 };
+
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  class Particle {
+    constructor(x, y, targetX, targetY) {
+      this.x = x;
+      this.y = y;
+      this.targetX = targetX;
+      this.targetY = targetY;
+      this.size = 3;
+      this.baseX = targetX;
+      this.baseY = targetY;
+      this.density = (Math.random() * 30) + 1;
+      this.color = '#0a0a0a';
+    }
+    draw() {
+      ctx.fillStyle = this.color;
+      ctx.fillRect(this.x, this.y, this.size, this.size);
+    }
+    update() {
+      let dx = mouse.x - this.x;
+      let dy = mouse.y - this.y;
+      let distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < mouse.radius) {
+        let force = (mouse.radius - distance) / mouse.radius;
+        this.x -= (dx / distance) * force * this.density;
+        this.y -= (dy / distance) * force * this.density;
+        this.color = '#ff2d7a';
+      } else {
+        this.x += (this.baseX - this.x) * 0.1;
+        this.y += (this.baseY - this.y) * 0.1;
+        this.color = '#0a0a0a';
+      }
+    }
+  }
+
+  function initParticles() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 100px Space Grotesk';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('LOADING', canvas.width / 2, canvas.height / 2);
+    
+    try {
+      const textData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      particles = [];
+      for (let y = 0; y < textData.height; y += 4) {
+        for (let x = 0; x < textData.width; x += 4) {
+          if (textData.data[(y * 4 * textData.width) + (x * 4) + 3] > 128) {
+            let startX = Math.random() * canvas.width;
+            let startY = Math.random() > 0.5 ? -10 : canvas.height + 10;
+            particles.push(new Particle(startX, startY, x, y));
+          }
+        }
+      }
+    } catch (e) { 
+      console.error("Particle init error:", e);
+      hideLoading();
+    }
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].update();
+      particles[i].draw();
+    }
+    requestAnimationFrame(animateParticles);
+  }
+
+  initParticles();
+  animateParticles();
+}
+
+window.addEventListener('load', () => setTimeout(hideLoading, 1500));
+setTimeout(hideLoading, 5000);
+
+// --- Cat Cursor ---
 const catCursor = document.getElementById('cat-cursor');
-document.addEventListener('mousemove', (e) => {
+if (catCursor) {
   catCursor.style.display = 'block';
-  // 通过调整偏移量，使颜文字的左耳朵（第一个 'ฅ' 的位置）对准鼠标坐标
-  // -8px 和 -4px 是根据字体大小微调的偏移量
-  catCursor.style.left = (e.clientX - 8) + 'px';
-  catCursor.style.top = (e.clientY - 4) + 'px';
-});
+  document.addEventListener('mousemove', (e) => {
+    catCursor.style.left = (e.clientX - 8) + 'px';
+    catCursor.style.top = (e.clientY - 4) + 'px';
+  });
+  document.addEventListener('mousedown', () => {
+    catCursor.style.transform = 'scale(1.5) rotate(10deg)';
+    catCursor.innerText = 'ฅ>•ﻌ•<ฅ';
+  });
+  document.addEventListener('mouseup', () => {
+    catCursor.style.transform = 'scale(1) rotate(0deg)';
+    catCursor.innerText = 'ฅ^•ﻌ•^ฅ';
+  });
+}
 
-document.addEventListener('mousedown', () => {
-  // 保持以左耳为中心进行缩放
-  catCursor.style.transform = 'scale(1.5) rotate(10deg)';
-  catCursor.innerText = 'ฅ>•ﻌ•<ฅ';
-});
-
-document.addEventListener('mouseup', () => {
-  catCursor.style.transform = 'scale(1) rotate(0deg)';
-  catCursor.innerText = 'ฅ^•ﻌ•^ฅ';
-});
-
+// --- Lightbox ---
 const lb=document.getElementById('lightbox');
 const lbimg=document.getElementById('lbimg');
-document.querySelectorAll('.gallery img').forEach(img=>{
-  img.addEventListener('click',()=>{lbimg.src=img.src;lb.classList.add('open')});
-});
-document.getElementById('lbclose').addEventListener('click',()=>lb.classList.remove('open'));
-lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+if (lb && lbimg) {
+  document.querySelectorAll('.gallery img').forEach(img=>{
+    img.addEventListener('click',()=>{
+      lbimg.src=img.src;
+      lb.classList.add('open');
+    });
+  });
+  const lbclose = document.getElementById('lbclose');
+  if (lbclose) lbclose.addEventListener('click',()=>lb.classList.remove('open'));
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+}
 
+// --- Full Gallery ---
 const g=document.getElementById('fullgallery');
-for(let i=1;i<=20;i++){
-  const n=String(i).padStart(2,'0');
-  const wrap=document.createElement('div');
-  wrap.className='item';
-  const im=document.createElement('img');
-  im.src=`assets/pages/page-${n}.png`;
-  im.alt=`Portfolio page ${i}`;
-  im.addEventListener('click',()=>{lbimg.src=im.src;lb.classList.add('open')});
-  const cap=document.createElement('p');
-  cap.className='caption';
-  cap.textContent=`Page ${i}`;
-  wrap.appendChild(im);wrap.appendChild(cap);
-  g.appendChild(wrap);
+if (g) {
+  for(let i=1;i<=20;i++){
+    const n=String(i).padStart(2,'0');
+    const wrap=document.createElement('div');
+    wrap.className='item';
+    const im=document.createElement('img');
+    im.src=`assets/pages/page-${n}.png`;
+    im.alt=`Portfolio page ${i}`;
+    im.addEventListener('click',()=>{
+      if (lbimg && lb) {
+        lbimg.src=im.src;
+        lb.classList.add('open');
+      }
+    });
+    const cap=document.createElement('p');
+    cap.className='caption';
+    cap.textContent=`Page ${i}`;
+    wrap.appendChild(im);
+    wrap.appendChild(cap);
+    g.appendChild(wrap);
+  }
 }
 </script>
 </body>
